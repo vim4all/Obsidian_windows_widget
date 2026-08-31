@@ -1,0 +1,39 @@
+{
+  "name": "obsidian-daily-sticker",
+  "version": "1.0.0",
+  "description": "Transparent always-on-top desktop widget that mirrors an Obsidian daily note's Day planner checklist, with the same reminder/nag system as the iOS Scriptable version.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0"
+  },
+  "build": {
+    "appId": "com.local.obsidian-daily-sticker",
+    "productName": "Obsidian Daily Sticker",
+    "win": {
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  }
+}

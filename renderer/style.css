@@ -1,0 +1,186 @@
+:root {
+  --bg-top: #ffffff;
+  --bg-bottom: #f2f2f7;
+  --text: #000000;
+  --subtext: #6e6e73;
+  --divider: #e5e5ea;
+  --accent: #007aff;
+  --card-alpha: 0.9; /* overridden at runtime from config.windowOpacity, see renderer.js */
+  --overdue-color: #ff453a; /* overridden at runtime from config.overdueColor, see renderer.js */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-top: #1c1c1e;
+    --bg-bottom: #2c2c2e;
+    --text: #ffffff;
+    --subtext: #9b9b9f;
+    --divider: #3a3a3c;
+    --accent: #0a84ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Fills whatever width the main process gave the window (see window.js's
+   WIDTH) — no hardcoded pixel width here, so the two stay in sync without
+   duplicating the number. Height is intentionally unconstrained: the card
+   is only ever as tall as its content, and a ResizeObserver in renderer.js
+   reports that height back so the window can shrink-wrap it. */
+.card {
+  width: 100%;
+  min-height: 60px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-top) calc(var(--card-alpha) * 100%), transparent), color-mix(in srgb, var(--bg-bottom) calc(var(--card-alpha) * 100%), transparent));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+
+.move-handle {
+  display: none;
+  font-size: 9px;
+  color: var(--subtext);
+  text-align: center;
+  padding: 2px 0 5px;
+  -webkit-app-region: drag;
+  cursor: move;
+}
+
+body.move-mode .move-handle {
+  display: block;
+}
+
+body.move-mode .card {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.placeholder {
+  font-size: 11px;
+  color: var(--subtext);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 15px;
+}
+
+.task-dot {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  color: transparent;
+  margin-top: 2px; /* lines up with the first line of wrapped task text */
+}
+
+.task-row.done .task-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.task-time {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+.task-text {
+  font-size: 11px;
+  color: var(--text);
+  overflow-wrap: break-word;
+  white-space: normal;
+  flex: 1;
+}
+
+.task-row.done .task-text {
+  color: var(--subtext);
+  text-decoration: line-through;
+}
+
+/* config.overdueTaskStyle: "red" gets these two rules alone; "flash" adds
+   the .overdue-flash pulse below on top. Never applies to .done rows —
+   isTaskOverdue() in vault.js already excludes completed tasks. */
+.task-row.overdue .task-dot {
+  border-color: var(--overdue-color);
+}
+
+.task-row.overdue .task-time,
+.task-row.overdue .task-text {
+  color: var(--overdue-color);
+}
+
+@keyframes overdue-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.task-row.overdue-flash {
+  animation: overdue-flash 1s ease-in-out infinite;
+}
+
+.tag-dot {
+  width: 5px;
+  height: 5px;
+  min-width: 5px;
+  border-radius: 50%;
+}
+
+.more {
+  font-size: 9px;
+  font-style: italic;
+  color: var(--subtext);
+  margin-top: 3px;
+}
+
+.heatmap {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.heatmap-square {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--divider);
+}
