@@ -21,6 +21,9 @@ const DEFAULTS = {
     tprj: "#ff9f0a",
     timp: "#ff453a",
     tprsn: "#30d158",
+    tuniv: "#64d2ff",
+    tdeep: "#5e5ce6",
+    trest: "#00c7be",
   },
   defaultTagColor: "#8e8e93",
 
