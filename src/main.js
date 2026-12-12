@@ -29,22 +29,35 @@ let cfg = null
 let watcher = null
 let schedulerTimer = null
 
+// config.json overlaid with the vault's task config note (colours, habits,
+// heading…). Re-read on every render/tick — one small file — so edits in the
+// vault show up without restarting; falls back to config.json on any failure.
+function effectiveConfig() {
+  return vault.withVaultTaskConfig(cfg)
+}
+
 function buildRenderData() {
   if (!cfg.vaultPath) {
     return { vaultConfigured: false, tasks: [], week: [], windowOpacity: cfg.windowOpacity }
   }
+  const ecfg = effectiveConfig()
 
   let tasks = []
   let isRestDayToday = false
   let error = null
 
   try {
-    const note = vault.readNote(cfg, vault.todayId())
+    const note = vault.readNote(ecfg, vault.todayId())
     if (note === null) {
       error = "No daily note for today."
     } else {
-      tasks = vault.parseTasks(note, cfg).map((t) => ({ ...t, overdue: vault.isTaskOverdue(t) }))
-      isRestDayToday = vault.isRestDay(vault.parseFrontmatter(note), cfg)
+      tasks = vault.parseTasks(note, ecfg).map((t) => ({
+        ...t,
+        overdue: vault.isTaskOverdue(t),
+        keys: vault.resolveKeys(t.raw, ecfg.vaultTaskConfig),
+        unknownTags: vault.unknownTags(t.tags, ecfg.vaultTaskConfig),
+      }))
+      isRestDayToday = vault.isRestDay(vault.parseFrontmatter(note), ecfg)
     }
   } catch (e) {
     error = String(e.message || e)
@@ -54,7 +67,7 @@ function buildRenderData() {
   // label needed anymore, so weekdayInitial isn't computed here.
   let week = []
   try {
-    week = vault.buildWeekHabitData(cfg).map((d) => ({ completion: d.completion }))
+    week = vault.buildWeekHabitData(ecfg).map((d) => ({ completion: d.completion }))
   } catch (e) {
     week = []
   }
@@ -65,7 +78,7 @@ function buildRenderData() {
     tasks,
     isRestDayToday,
     week,
-    tagColors: cfg.tagColors,
+    tagColors: ecfg.tagColors,
     defaultTagColor: cfg.defaultTagColor,
     windowOpacity: cfg.windowOpacity,
     overdueTaskStyle: cfg.overdueTaskStyle,
@@ -84,7 +97,7 @@ async function tick() {
   const data = refresh()
   if (!data || !data.vaultConfigured) return
   try {
-    await runNotifiers(cfg, data.tasks, data.isRestDayToday)
+    await runNotifiers(effectiveConfig(), data.tasks, data.isRestDayToday)
   } catch (e) {
     // runNotifiers already isolates its own notifiers; this is a last resort.
   }
@@ -114,7 +127,7 @@ async function onConfigChanged(newConfig) {
   cfg = newConfig
   setupWatcher()
   setupScheduler()
-  registerDistractionGuard(() => cfg)
+  registerDistractionGuard(() => effectiveConfig())
   refresh()
 }
 
@@ -146,13 +159,13 @@ app.whenReady().then(async () => {
 
   setupWatcher()
   setupScheduler()
-  registerDistractionGuard(() => cfg)
+  registerDistractionGuard(() => effectiveConfig())
 
   config.watchConfig((newConfig) => {
     cfg = newConfig
     setupWatcher()
     setupScheduler()
-    registerDistractionGuard(() => cfg)
+    registerDistractionGuard(() => effectiveConfig())
     trayHandle.refresh(cfg)
     refresh()
   })

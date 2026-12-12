@@ -15,6 +15,17 @@ const DEFAULTS = {
   restDayFrontmatterKey: "day_off",
   obsidianVaultName: "RemoteKnowledgeBase", // must match the vault's name inside Obsidian
 
+  // --- Vault task config ---
+  // Vault-relative path of a note whose first ```json block holds the task
+  // vocabulary shared with the browser/iOS versions and the vault's own
+  // reports. When it loads, its domain colours replace tagColors and its
+  // dailyFolder / plannerHeading / restDayKey / habits replace the values
+  // here (vault.applyVaultTaskConfig). Empty string disables it.
+  taskConfigPath: "10_SelfDev/Self development/Task_system/Task config.md",
+  // Frontmatter keys the heatmap counts as habits. Empty = every true/false
+  // key except restDayFrontmatterKey.
+  habits: [],
+
   tagColors: {
     tstrt: "#af52de",
     twrk: "#0a84ff",

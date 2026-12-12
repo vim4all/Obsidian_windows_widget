@@ -157,6 +157,14 @@ body.move-mode .card {
   animation: overdue-flash 1s ease-in-out infinite;
 }
 
+/* An unknown tag (typo such as #trst), shown by name next to the dot. */
+.tag-unknown {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--overdue-color);
+  white-space: nowrap;
+}
+
 .tag-dot {
   width: 5px;
   height: 5px;

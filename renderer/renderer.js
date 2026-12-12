@@ -68,14 +68,34 @@ function renderTaskRow(task, tagColors, defaultTagColor, overdueTaskStyle) {
   text.textContent = task.text
   row.appendChild(text)
 
+  // Unknown tags (typos like #trst) shown by name — only ever present when
+  // the vault's task config note loaded. Same as the browser version.
+  for (const unknown of task.unknownTags || []) {
+    const warn = document.createElement("span")
+    warn.className = "tag-unknown"
+    warn.textContent = `#${unknown}?`
+    warn.title = "Not in the vault's task config — typo?"
+    row.appendChild(warn)
+  }
+
   if (task.tags && task.tags.length > 0) {
     const tag = document.createElement("span")
     tag.className = "tag-dot"
-    tag.style.background = tagColors[task.tags[0]] || defaultTagColor
+    tag.style.background = pickTagColor(task.tags, tagColors) || defaultTagColor
+    const tagList = task.tags.map((t) => `#${t}`).join(" ")
+    tag.title = task.keys && task.keys.length > 0 ? `${tagList} → ${task.keys.join(", ")}` : tagList
     row.appendChild(tag)
   }
 
   return row
+}
+
+// Colour from the first tag that has one, not blindly the first tag —
+// "X #p/dcr #tstrt" stays startup-coloured. Same rule as the other ports.
+function pickTagColor(tags, tagColors) {
+  if (!tagColors) return null
+  const hit = tags.find((t) => Object.prototype.hasOwnProperty.call(tagColors, t))
+  return hit ? tagColors[hit] : null
 }
 
 // Deliberately just the colored squares — no "Last 7 Days" title, no

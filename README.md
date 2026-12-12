@@ -59,7 +59,7 @@ A task with a time range is marked overdue once that range ends and it's still u
 
 ### Habit tracking
 
-Any YAML frontmatter key whose value is literally `true` or `false` is a habit toggle:
+With a `habits` list (config, or the task config note below) only those frontmatter keys count. Without one, any YAML frontmatter key whose value is literally `true` or `false` is a habit toggle, except the rest-day key:
 
 ```yaml
 ---
@@ -69,6 +69,10 @@ read: false
 ```
 
 The ratio of `true` keys drives the color intensity of that day's cell in the heatmap.
+
+### Task config note (shared vocabulary)
+
+If `taskConfigPath` points at a vault note, its first ```` ```json ```` block — the same one the browser and iOS versions and the vault's own Dataview reports read — overrides `tagColors` (from `domains.*.color`), `dailyFolder`, `headingPattern` (`plannerHeading`), `restDayFrontmatterKey` (`restDayKey`) and `habits`. It's re-read on every refresh; a missing or invalid note just leaves `config.json`'s values in force. With it loaded, a tag that is neither a domain nor `p/<known key>` shows next to its task as `#tag?` (usually a typo), and hovering a task's dot shows the project key it counts toward: explicit `#p/<key>` → else a key's `marker` in the line → else the first domain tag's `defaultKey`. See the browser repo's README for the block's full shape.
 
 ### Rest days
 
@@ -130,7 +134,9 @@ All settings live in a JSON file opened via the tray's **Edit config...** — ed
 | `dailyFolder` | `"00_Daily"` | subfolder containing `YYYY-MM-DD.md` notes |
 | `restDayFrontmatterKey` | `"day_off"` | frontmatter key marking a rest day |
 | `obsidianVaultName` | `"RemoteKnowledgeBase"` | vault name as known to the Obsidian app, for tap-to-open links |
-| `tagColors` / `defaultTagColor` | see file | per-tag dot colors |
+| `taskConfigPath` | `"10_SelfDev/Self development/Task_system/Task config.md"` | vault note whose ```` ```json ```` block overrides the vocabulary keys (see Task config note); `""` disables |
+| `habits` | `[]` | frontmatter keys the heatmap counts; empty = every true/false key except the rest-day key |
+| `tagColors` / `defaultTagColor` | see file | per-tag dot colors; the first tag that has a colour wins |
 | `overdueTaskStyle` | `"red"` | how tasks past their own time range are marked: `"none"`, `"red"`, or `"flash"` (red + pulsing) |
 | `overdueColor` | `"#ff453a"` | color used for overdue tasks |
 | `windowPosition` | `{x: null, y: null}` | sticker position; `null` = default top-right corner |
