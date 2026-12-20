@@ -24,6 +24,13 @@
   box-sizing: border-box;
 }
 
+/* .placeholder and .heatmap set display: flex, which beats the browser's own
+   [hidden] rule, so renderer.js setting .hidden did nothing and "Loading…"
+   stayed above the task list. */
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
