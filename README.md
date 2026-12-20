@@ -1,6 +1,14 @@
 # Obsidian Daily Sticker
 
-A Windows desktop port of [`iphone_obsidian`](../iphone_obsidian) — an always-on-top, click-through, transparent widget that mirrors an Obsidian daily note's "Day planner" checklist, plus the same reminder/nag system as the iOS Scriptable version.
+A Windows desktop port of [`Obsidian_iphone_widget`](https://github.com/vim4all/Obsidian_iphone_widget) — an always-on-top, click-through, transparent widget that mirrors an Obsidian daily note's "Day planner" checklist, plus the same reminder/nag system as the iOS Scriptable version.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/sticker-dark.png">
+    <img src="docs/sticker-light.png" width="380" alt="The sticker over the desktop: today's tasks with time blocks and tag colours, an overdue task in red, done tasks struck through and the 7-day habit heatmap">
+  </picture>
+  <br><sub>Sample day, not real notes.</sub>
+</p>
 
 - a transparent overlay sticker showing today's tasks and a 7-day habit-completion heatmap, pinned above every other window,
 - the same eight local-notification nags that keep you on track through the day,
@@ -110,7 +118,7 @@ The dialog answers based on whether today actually needs attention, rather than 
 | Neither, but `#timp` tasks are open | "Nothing overdue" plus what's still open — quieter, no warning styling |
 | Nothing at all | "You're on track" |
 
-Which conditions count is controlled by `guardOnOverdueTask`, `guardOnMissingDailyNote`, and `guardRespectsRestDay` (a `day_off: true` note silences it, same as every other nag). Unlike [`../obsidian_browser_widget`](../obsidian_browser_widget)'s guard — which uses the same two conditions to decide whether to *block* sites — these don't gate whether the dialog appears: you pressed the hotkey deliberately, so it always answers. They decide what it says and how hard it pushes.
+Which conditions count is controlled by `guardOnOverdueTask`, `guardOnMissingDailyNote`, and `guardRespectsRestDay` (a `day_off: true` note silences it, same as every other nag). Unlike [`Obsidian_browser_widget`](https://github.com/vim4all/Obsidian_browser_widget)'s guard — which uses the same two conditions to decide whether to *block* sites — these don't gate whether the dialog appears: you pressed the hotkey deliberately, so it always answers. They decide what it says and how hard it pushes.
 
 ## Using the tray icon
 
