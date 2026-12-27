@@ -101,10 +101,10 @@ function parseTasks(markdown, config) {
 }
 
 function parseFrontmatter(markdown) {
-  const match = markdown.match(/^---\n([\s\S]*?)\n---/)
+  const match = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/)
   if (!match) return {}
   const result = {}
-  for (const line of match[1].split("\n")) {
+  for (const line of match[1].split(/\r?\n/)) {
     const m = line.match(/^([A-Za-z0-9_]+):\s*(.+)$/)
     if (m) result[m[1]] = m[2].trim()
   }
